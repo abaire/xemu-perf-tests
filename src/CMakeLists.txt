@@ -82,6 +82,8 @@ add_library(
         tests/fill_rate_tests.h
         tests/high_vertex_count_tests.cpp
         tests/high_vertex_count_tests.h
+        tests/lighting_tests.cpp
+        tests/lighting_tests.h
         tests/pfifo_contention_tests.cpp
         tests/pfifo_contention_tests.h
         tests/push_cost_tests.cpp

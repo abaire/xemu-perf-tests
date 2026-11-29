@@ -186,28 +186,37 @@ TestSuite::CalibrationResult TestSuite::Calibrate(const std::string& test_name, 
     return result;
   }
 
-  // Find a passing load (`low`) and a failing load (`high`).
+  // Find a passing load (`low`) and a failing load (`high`) by moving away from the start in growing steps. A
+  // calibrated baseline is expected to be close to the result, so the first step is the search precision and the
+  // bracket is usually found in one probe. Otherwise the first step is as large as the start itself, so the load is
+  // doubled (or halved) on each probe.
+  const bool seeded = baseline_loads_.count(test_name) > 0;
   uint32_t low = 0;
   uint32_t high = 0;
   const uint32_t start = std::max<uint32_t>(1, default_load->second);
   if (default_passed) {
     low = start;
-    for (uint32_t i = 0; i < kMaxDoublings && low <= 0x7FFFFFFF; ++i) {
-      if (!probe(low * 2)) {
-        high = low * 2;
+    uint32_t delta = seeded ? step(start) : start;
+    for (uint32_t i = 0; i < kMaxDoublings && delta <= 0xFFFFFFFF - low; ++i) {
+      const uint32_t candidate = low + delta;
+      if (!probe(candidate)) {
+        high = candidate;
         break;
       }
-      low *= 2;
+      low = candidate;
+      delta = delta > 0x7FFFFFFF ? 0xFFFFFFFF : delta * 2;
     }
   } else {
     high = start;
+    uint32_t delta = seeded ? step(start) : 0xFFFFFFFF;
     while (high > 1) {
-      const uint32_t candidate = high / 2;
+      const uint32_t candidate = delta < high / 2 ? high - delta : high / 2;
       if (probe(candidate)) {
         low = candidate;
         break;
       }
       high = candidate;
+      delta = delta > 0x7FFFFFFF ? 0xFFFFFFFF : delta * 2;
     }
     if (!low) {
       result.status = "over_budget";

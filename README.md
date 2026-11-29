@@ -109,7 +109,10 @@ hardware it runs on. A load passes if busy p95 is at most `calibration_target_bu
 For each test, the search works like this:
 
 1. Probe the test's default load for `calibration_probe_frames` measured frames (default 120), after `warmup_frames`.
-2. Double the load until a probe fails, or halve it until a probe passes.
+2. Raise the load until a probe fails, or lower it until a probe passes. If the test has a load in the calibration
+   baseline (see below), the first step is about 2% of the load and each later step is twice as large as the one
+   before, so a test whose baseline is still accurate needs only one extra probe. Otherwise the load is doubled or
+   halved on each probe.
 3. Bisect between the passing and failing loads to within about 2%.
 4. Confirm the result with a full `measure_frames` run, stepping the load down if that run fails.
 
@@ -148,7 +151,7 @@ baselines.
 [resources/calibration.json](resources/calibration.json) is bundled with the xiso and loaded at startup. Its `"loads"`
 object provides each test's default load, so benchmark runs need no config to run at the hardware baseline. Any
 `"loads"` in the runtime config override it, and tests missing from it fall back to their uncalibrated placeholder
-loads. Calibrate mode starts each test's search from its baseline load.
+loads. Calibrate mode starts each test's search from its baseline load and searches close to it first.
 
 To recalibrate, run calibrate mode on hardware and replace `resources/calibration.json` with the `calibration.json` it
 writes.
