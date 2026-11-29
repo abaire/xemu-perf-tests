@@ -1,0 +1,361 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="d5/d7d/classLightingTests" kind="class" language="C++" prot="public">
+    <compoundname>LightingTests</compoundname>
+    <basecompoundref refid="d2/d3e/classTestSuite" prot="public" virt="non-virtual">TestSuite</basecompoundref>
+    <includes refid="df/d82/lighting__tests_8h" local="no">lighting_tests.h</includes>
+    <innerclass refid="de/d8b/structLightingTests_1_1LitVertex" prot="private">LightingTests::LitVertex</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="d5/d7d/classLightingTests_1a8385b473a5e6c75e9a1c0e31b621fd88" prot="private" static="no" mutable="no">
+        <type>LitVertex *</type>
+        <definition>LitVertex* LightingTests::vertex_buffer_</definition>
+        <argsstring></argsstring>
+        <name>vertex_buffer_</name>
+        <qualifiedname>LightingTests::vertex_buffer_</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="60" column="13" bodyfile="src/tests/lighting_tests.h" bodystart="60" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="variable" id="d5/d7d/classLightingTests_1a206d3c9599471b807124aa9bc19852e6" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; PBKitPlusPlus::PointLight &gt;</type>
+        <definition>std::vector&lt;PBKitPlusPlus::PointLight&gt; LightingTests::lights_</definition>
+        <argsstring></argsstring>
+        <name>lights_</name>
+        <qualifiedname>LightingTests::lights_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="62" column="15" bodyfile="src/tests/lighting_tests.h" bodystart="62" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="d5/d7d/classLightingTests_1afc22b721c2aa006ad750ff36a0173627" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>const char *</type>
+        <definition>const char* LightingTests::kSuiteName</definition>
+        <argsstring></argsstring>
+        <name>kSuiteName</name>
+        <qualifiedname>LightingTests::kSuiteName</qualifiedname>
+        <initializer>= &quot;Lighting&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="64" column="31" bodyfile="src/tests/lighting_tests.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="d5/d7d/classLightingTests_1a26eac41f7e21ad9b4c25978bfb609c19" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>LightingTests::LightingTests</definition>
+        <argsstring>(TestHost &amp;host, std::string output_dir, const Config &amp;config)</argsstring>
+        <name>LightingTests</name>
+        <qualifiedname>LightingTests::LightingTests</qualifiedname>
+        <param>
+          <type><ref refid="d6/d80/classTestHost" kindref="compound">TestHost</ref> &amp;</type>
+          <declname>host</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>output_dir</declname>
+        </param>
+        <param>
+          <type>const <ref refid="da/d85/structTestSuite_1_1Config" kindref="compound">Config</ref> &amp;</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Initializes the test suite and creates test cases.</para>
+<para><simplesect kind="remark"><para>AllLights-OneSided Draws <computeroutput>load</computeroutput> vertices with all 8 point lights enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>AllLights-TwoSided Draws <computeroutput>load</computeroutput> vertices with all 8 point lights enabled and two sided lighting, so both front and back colors are computed for every vertex.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-Unlit Draws the sweep load of vertices with lighting disabled. Baseline for the cost of the geometry alone.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-0 Draws the sweep load of vertices with lighting enabled but no lights, so only the scene ambient and emission terms are computed, with single sided lighting. Shows the fixed cost of enabling lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-1 Draws the sweep load of vertices with 1 point light enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-2 Draws the sweep load of vertices with 2 point lights enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-3 Draws the sweep load of vertices with 3 point lights enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-4 Draws the sweep load of vertices with 4 point lights enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-5 Draws the sweep load of vertices with 5 point lights enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-6 Draws the sweep load of vertices with 6 point lights enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-7 Draws the sweep load of vertices with 7 point lights enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-OneSided-8 Draws the sweep load of vertices with 8 point lights enabled and single sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-0 As Sweep-OneSided-0, with two sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-1 Draws the sweep load of vertices with 1 point light enabled and two sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-2 Draws the sweep load of vertices with 2 point lights enabled and two sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-3 Draws the sweep load of vertices with 3 point lights enabled and two sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-4 Draws the sweep load of vertices with 4 point lights enabled and two sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-5 Draws the sweep load of vertices with 5 point lights enabled and two sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-6 Draws the sweep load of vertices with 6 point lights enabled and two sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-7 Draws the sweep load of vertices with 7 point lights enabled and two sided lighting.</para>
+</simplesect>
+<simplesect kind="remark"><para>Sweep-TwoSided-8 Draws the sweep load of vertices with 8 point lights enabled and two sided lighting.</para>
+</simplesect>
+The sweep load is the Sweep test&apos;s own load if one is set, otherwise the AllLights-TwoSided load, so that every point of the sweep fits in a frame wherever AllLights-TwoSided does. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="31" column="3" bodyfile="src/tests/lighting_tests.cpp" bodystart="130" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="d5/d7d/classLightingTests_1a01073220348e4d3295623a6e9f2ebdd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void LightingTests::Initialize</definition>
+        <argsstring>() override</argsstring>
+        <name>Initialize</name>
+        <qualifiedname>LightingTests::Initialize</qualifiedname>
+        <reimplements refid="d2/d3e/classTestSuite_1a1c4756eb905d6d4d35e1630107396c38">Initialize</reimplements>
+        <briefdescription>
+<para>Called to initialize the test suite. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="33" column="8" bodyfile="src/tests/lighting_tests.cpp" bodystart="159" bodyend="260"/>
+      </memberdef>
+      <memberdef kind="function" id="d5/d7d/classLightingTests_1aedb0175df6c4c8d95fe449c33601e4b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void LightingTests::Deinitialize</definition>
+        <argsstring>() override</argsstring>
+        <name>Deinitialize</name>
+        <qualifiedname>LightingTests::Deinitialize</qualifiedname>
+        <reimplements refid="d2/d3e/classTestSuite_1a137c1c57f8ad999bd78a8f7f8f2cf69e">Deinitialize</reimplements>
+        <briefdescription>
+<para>Called to tear down the test suite. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="34" column="8" bodyfile="src/tests/lighting_tests.cpp" bodystart="262" bodyend="281"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="d5/d7d/classLightingTests_1a0a51b4d259e040c5bae3fa4cedd1ed10" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LightingTests::Test</definition>
+        <argsstring>(const std::string &amp;test_name, bool lit, uint32_t num_lights, bool two_sided, uint32_t num_vertices)</argsstring>
+        <name>Test</name>
+        <qualifiedname>LightingTests::Test</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>test_name</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>lit</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>num_lights</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>two_sided</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>num_vertices</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Draws a frame with the given lighting state at <computeroutput>num_vertices</computeroutput> vertices and reports results under <computeroutput>test_name</computeroutput>. If <computeroutput>lit</computeroutput> is false, lighting is disabled and <computeroutput>num_lights</computeroutput> and <computeroutput>two_sided</computeroutput> are ignored. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="45" column="8" bodyfile="src/tests/lighting_tests.cpp" bodystart="349" bodyend="374"/>
+      </memberdef>
+      <memberdef kind="function" id="d5/d7d/classLightingTests_1a4d6ca2835b1391734d8d2fcc2da5ff1b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LightingTests::SetupLighting</definition>
+        <argsstring>(bool lit, uint32_t num_lights, bool two_sided)</argsstring>
+        <name>SetupLighting</name>
+        <qualifiedname>LightingTests::SetupLighting</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>lit</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>num_lights</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>two_sided</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets up the lighting registers. Must be called after the modelview matrix is set, since light positions are transformed by it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="49" column="8" bodyfile="src/tests/lighting_tests.cpp" bodystart="283" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="function" id="d5/d7d/classLightingTests_1a4c016dafce5c308ddfef419d4602418f" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LightingTests::BindVertexArrays</definition>
+        <argsstring>() const</argsstring>
+        <name>BindVertexArrays</name>
+        <qualifiedname>LightingTests::BindVertexArrays</qualifiedname>
+        <briefdescription>
+<para>Points the vertex attribute arrays at the vertex buffer and disables all others. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="55" column="8" bodyfile="src/tests/lighting_tests.cpp" bodystart="303" bodyend="318"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="d5/d7d/classLightingTests_1a993eb2aa57fcbb411356ce00e8bcbf7a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LightingTests::DrawVertices</definition>
+        <argsstring>(uint32_t num_vertices)</argsstring>
+        <name>DrawVertices</name>
+        <qualifiedname>LightingTests::DrawVertices</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>num_vertices</declname>
+        </param>
+        <briefdescription>
+<para>Pushes <computeroutput>num_vertices</computeroutput> vertices of triangles, cycling through the vertex buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="52" column="15" bodyfile="src/tests/lighting_tests.cpp" bodystart="329" bodyend="347"/>
+      </memberdef>
+      <memberdef kind="function" id="d5/d7d/classLightingTests_1a64c3771f1b1db9da01924900ebb62b8b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void LightingTests::ClearVertexArrays</definition>
+        <argsstring>()</argsstring>
+        <name>ClearVertexArrays</name>
+        <qualifiedname>LightingTests::ClearVertexArrays</qualifiedname>
+        <briefdescription>
+<para>Disables all vertex attribute arrays. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="58" column="15" bodyfile="src/tests/lighting_tests.cpp" bodystart="320" bodyend="327"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Measures the per-vertex cost of fixed function lighting, with single sided and two sided lighting.</para>
+<para>Every test draws the same vertex-bound geometry: <computeroutput>load</computeroutput> vertices per frame of tiny triangles, fetched from a compact position + normal vertex array with NV097_DRAW_ARRAYS, so the frame time is dominated by vertex processing rather than by fill or by building the pushbuffer. Culling is disabled and alternate triangles have opposite winding, so half of them are back facing. Their normals point away from the lights, so they are dark with single sided lighting and lit with the (complementary) back colors with two sided lighting.</para>
+<para>All lights are point (local) lights with specular enabled. Each light has an effectively infinite range and no attenuation, so every light contributes to every vertex.</para>
+<para>The AllLights tests enable all 8 hardware lights and are the calibrated benchmarks. The Sweep tests show how the cost scales with the number of lights. They are excluded from calibration and all run at the same load, the AllLights- TwoSided load unless overridden, so their busy times can be compared directly. At low light counts the frame time may be bound by vertex fetch or triangle setup rather than by lighting, so a flat start to the sweep does not by itself mean the per-light cost is nonlinear. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>LightingTests</label>
+        <link refid="d5/d7d/classLightingTests"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>TestSuite</label>
+        <link refid="d2/d3e/classTestSuite"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>LightingTests</label>
+        <link refid="d5/d7d/classLightingTests"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>PBKitPlusPlus::NV2AState</label>
+      </node>
+      <node id="3">
+        <label>TestHost</label>
+        <link refid="d6/d80/classTestHost"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>TestSuite</label>
+        <link refid="d2/d3e/classTestSuite"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>host_</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/tests/lighting_tests.h" line="29" column="1" bodyfile="src/tests/lighting_tests.h" bodystart="29" bodyend="65"/>
+    <listofallmembers>
+      <member refid="d2/d3e/classTestSuite_1a68776950621caa4be885384fcdbaee03" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>baseline_loads_</name></member>
+      <member refid="d5/d7d/classLightingTests_1a4c016dafce5c308ddfef419d4602418f" prot="private" virt="non-virtual"><scope>LightingTests</scope><name>BindVertexArrays</name></member>
+      <member refid="d2/d3e/classTestSuite_1a1a6ef873dd99dfa1c6f3dca29466d7f7" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>Calibrate</name></member>
+      <member refid="d5/d7d/classLightingTests_1a64c3771f1b1db9da01924900ebb62b8b" prot="private" virt="non-virtual"><scope>LightingTests</scope><name>ClearVertexArrays</name></member>
+      <member refid="d5/d7d/classLightingTests_1aedb0175df6c4c8d95fe449c33601e4b0" prot="public" virt="virtual"><scope>LightingTests</scope><name>Deinitialize</name></member>
+      <member refid="d2/d3e/classTestSuite_1a165d9da1dec525ffdd299e2dcfaec2ef" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>DisableTests</name></member>
+      <member refid="d5/d7d/classLightingTests_1a993eb2aa57fcbb411356ce00e8bcbf7a" prot="private" virt="non-virtual"><scope>LightingTests</scope><name>DrawVertices</name></member>
+      <member refid="d2/d3e/classTestSuite_1ad94b80e6eafe00ce46732765d47890a1" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>effective_loads_</name></member>
+      <member refid="d2/d3e/classTestSuite_1a43d6c2f3e48099664cdec05863550ef7" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>GetLoad</name></member>
+      <member refid="d2/d3e/classTestSuite_1a7059e61572d914cff83ae22da3ea1957" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>HasEnabledTests</name></member>
+      <member refid="d2/d3e/classTestSuite_1a454f5c2050b66b598a2f2fcffd45ae48" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>host_</name></member>
+      <member refid="d5/d7d/classLightingTests_1a01073220348e4d3295623a6e9f2ebdd1" prot="public" virt="virtual"><scope>LightingTests</scope><name>Initialize</name></member>
+      <member refid="d5/d7d/classLightingTests_1afc22b721c2aa006ad750ff36a0173627" prot="private" virt="non-virtual"><scope>LightingTests</scope><name>kSuiteName</name></member>
+      <member refid="d5/d7d/classLightingTests_1a26eac41f7e21ad9b4c25978bfb609c19" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>LightingTests</name></member>
+      <member refid="d5/d7d/classLightingTests_1a206d3c9599471b807124aa9bc19852e6" prot="private" virt="non-virtual"><scope>LightingTests</scope><name>lights_</name></member>
+      <member refid="d2/d3e/classTestSuite_1a65705c32aa1bf9b6edf9f783ff93853a" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>loads_</name></member>
+      <member refid="d2/d3e/classTestSuite_1a15144024801f2f885727f7926c826c87" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>Name</name></member>
+      <member refid="d2/d3e/classTestSuite_1a2e81678d3ac733d517616bd67a837465" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>output_dir_</name></member>
+      <member refid="d2/d3e/classTestSuite_1ac50b006a0a46396cde6073c3e569bde7" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>Profile</name></member>
+      <member refid="d2/d3e/classTestSuite_1aa87e9c8f05a49f660701e91271fb0ede" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>Run</name></member>
+      <member refid="d2/d3e/classTestSuite_1a7f99d1a92beb6b58219b841b60d56322" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>RunAll</name></member>
+      <member refid="d2/d3e/classTestSuite_1a7eaba7408aed781686f9a5ac37de36d1" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>RunSustained</name></member>
+      <member refid="d2/d3e/classTestSuite_1ae78f846955f3fb6ba75d7a674c1ccc1c" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>SetBaselineLoad</name></member>
+      <member refid="d2/d3e/classTestSuite_1a0d580dbb0e1630ecdc989d5c852e8f91" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>SetDefaultTextureFormat</name></member>
+      <member refid="d2/d3e/classTestSuite_1a3f6f68819aac546923d3f0dcbbdfd162" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>SetLoad</name></member>
+      <member refid="d5/d7d/classLightingTests_1a4d6ca2835b1391734d8d2fcc2da5ff1b" prot="private" virt="non-virtual"><scope>LightingTests</scope><name>SetupLighting</name></member>
+      <member refid="d2/d3e/classTestSuite_1ad3fb7cc9d8db8740c5188da083312b8d" prot="public" virt="virtual"><scope>LightingTests</scope><name>SetupTest</name></member>
+      <member refid="d2/d3e/classTestSuite_1ac59f02a9549a146ed62e6185c0acec8b" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>suite_name_</name></member>
+      <member refid="d2/d3e/classTestSuite_1a90bc6959d04c41e07eed51f80a435d70" prot="public" virt="virtual"><scope>LightingTests</scope><name>TearDownTest</name></member>
+      <member refid="d5/d7d/classLightingTests_1a0a51b4d259e040c5bae3fa4cedd1ed10" prot="private" virt="non-virtual"><scope>LightingTests</scope><name>Test</name></member>
+      <member refid="d2/d3e/classTestSuite_1a80f0bc74d8d511547708827e5a549a63" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>TestNames</name></member>
+      <member refid="d2/d3e/classTestSuite_1a7bc0a6c4d360f6f487779e8f4282d0a1" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>tests_</name></member>
+      <member refid="d2/d3e/classTestSuite_1a57b1ed01dd40328456bf0854043ca68b" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>TestSuite</name></member>
+      <member refid="d2/d3e/classTestSuite_1a253b4d7ef576ab6950da2f9748d0afa9" prot="public" virt="non-virtual"><scope>LightingTests</scope><name>TestSuite</name></member>
+      <member refid="d2/d3e/classTestSuite_1a9a9de80c37a22d46e20e0fa1c4f83786" prot="protected" virt="non-virtual"><scope>LightingTests</scope><name>uncalibrated_tests_</name></member>
+      <member refid="d2/d3e/classTestSuite_1ac12e8f49c702522380d9824e4acfd53b" prot="public" virt="virtual"><scope>LightingTests</scope><name>UpdateUserContext</name></member>
+      <member refid="d5/d7d/classLightingTests_1a8385b473a5e6c75e9a1c0e31b621fd88" prot="private" virt="non-virtual"><scope>LightingTests</scope><name>vertex_buffer_</name></member>
+      <member refid="d2/d3e/classTestSuite_1a1743f0a04119de901cb819111d51192d" prot="public" virt="virtual"><scope>LightingTests</scope><name>~TestSuite</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

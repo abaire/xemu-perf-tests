@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="de/d8b/structLightingTests_1_1LitVertex" kind="struct" language="C++" prot="private">
+    <compoundname>LightingTests::LitVertex</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="de/d8b/structLightingTests_1_1LitVertex_1a325b78bb31652dc0b021c23a529e3e92" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float LightingTests::LitVertex::position[3]</definition>
+        <argsstring>[3]</argsstring>
+        <name>position</name>
+        <qualifiedname>LightingTests::LitVertex::position</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="39" column="11" bodyfile="src/tests/lighting_tests.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="de/d8b/structLightingTests_1_1LitVertex_1aa70f9ab4385ff713f403e759819f7bb8" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float LightingTests::LitVertex::normal[3]</definition>
+        <argsstring>[3]</argsstring>
+        <name>normal</name>
+        <qualifiedname>LightingTests::LitVertex::normal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/tests/lighting_tests.h" line="40" column="11" bodyfile="src/tests/lighting_tests.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Packed vertex fetched by the GPU. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/tests/lighting_tests.h" line="38" column="3" bodyfile="src/tests/lighting_tests.h" bodystart="38" bodyend="41"/>
+    <listofallmembers>
+      <member refid="de/d8b/structLightingTests_1_1LitVertex_1aa70f9ab4385ff713f403e759819f7bb8" prot="public" virt="non-virtual"><scope>LightingTests::LitVertex</scope><name>normal</name></member>
+      <member refid="de/d8b/structLightingTests_1_1LitVertex_1a325b78bb31652dc0b021c23a529e3e92" prot="public" virt="non-virtual"><scope>LightingTests::LitVertex</scope><name>position</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
